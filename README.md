@@ -1,7 +1,7 @@
 # epahichan/epahichan
 
 Ask a person to sign a PDF with the certificate on their phone, from your server. Their key never leaves the
-phone. PHP 8.1 and later with curl.
+phone. PHP 8.1 and later with curl. Checking a signed PDF also needs the `ffi` extension.
 
 ```sh
 composer require epahichan/epahichan
@@ -30,6 +30,18 @@ if ($event['type'] === 'signing_request.completed') {
     $pdf = $client->signingRequests->download($done['id'], $done['documents'][0]['id']);
 }
 ```
+
+## Check a signed PDF
+
+```php
+$result = \Epahichan\Pdf::verify($pdf);
+if (!$result->ok) reject($result->reason);
+```
+
+Checking a PDF in a web request needs `ffi.enable=true` in `php.ini`. PHP's default only allows it from the command line.
+
+`ok` is false for a test, untrusted, revoked, edited or wrong-signer file, and `reason` says which. It runs on
+your server with no network call.
 
 ## Other calls
 

@@ -4,5 +4,6 @@
     "type": "library",
     "license": "MIT",
     "require": { "php": ">=8.1", "ext-curl": "*", "ext-json": "*" },
+    "suggest": { "ext-ffi": "Needed for Pdf::verify" },
     "autoload": { "psr-4": { "Epahichan\\": "src/" } }
 }

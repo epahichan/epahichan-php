@@ -26,7 +26,7 @@ class Client
     /** @internal */
     public function send(string $method, string $path, ?string $body = null, ?string $contentType = null, ?string $idempotencyKey = null): string
     {
-        $headers = ['Authorization: Bearer ' . $this->secretKey, 'User-Agent: epahichan-php/0.1.0', 'Expect:'];
+        $headers = ['Authorization: Bearer ' . $this->secretKey, 'User-Agent: epahichan-php/0.2.0', 'Expect:'];
         if ($contentType !== null) {
             $headers[] = 'Content-Type: ' . $contentType;
         }
